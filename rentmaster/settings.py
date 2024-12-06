@@ -35,8 +35,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'rentmaster',
-    'dbbackup'
+    'rentmaster'
 ]
 
 DBBACKUP_STORAGE = 'django.core.files.storage.FileSystemStorage'

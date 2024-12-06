@@ -3,12 +3,10 @@ version: '3.3'
 services:
   web:
     build: .
-    command: gunicorn -b 192.168.1.79:8017 rentmaster.wsgi:application
+    command: gunicorn -b 0.0.0.0:8017 rentmaster.wsgi:application
     volumes:
       - .:/app
     ports:
       - "8017:8017"
     env_file:
       - .env
-volumes:
-  postgres_data:

@@ -17,4 +17,4 @@ COPY . /app/
 EXPOSE 8017
 
 # Comando para correr la aplicación usando gunicorn
-CMD ["gunicorn", "-b", "192.168.1.79:8017", "rentmaster.wsgi:application"]
+CMD ["gunicorn", "-b", "0.0.0.0:8017", "rentmaster.wsgi:application"]
