@@ -1,0 +1,13 @@
+{% extends 'base_user.html' %}
+{% block title %}Editar Piso{% endblock %}
+{% block content %}
+    <div class="container mt-5">
+        <h1>Editar Piso {{ piso.nombre }}</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{% url 'piso_detail' piso.id %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+{% endblock %}

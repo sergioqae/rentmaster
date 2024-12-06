@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}  <!-- Cargar el módulo de archivos estáticos -->
+    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+    <title>Rent Master</title>
+    <style>
+        .logo {
+            float: left;
+            margin-right: 20px;
+        }
+        .logo img {
+            width: 200px;
+            height: 200px;
+        }
+        .description {
+            overflow: hidden; /* Para asegurarse de que el contenido no se superponga con el logo */
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            outline: none;
+            color: #fff;
+            background-color: #4CAF50;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 9px #999;
+        }
+
+        .btn:hover {background-color: #3e8e41}
+
+        .btn:active {
+            background-color: #3e8e41;
+            box-shadow: 0 5px #666;
+            transform: translateY(4px);
+        }
+    </style>
+</head>
+<body>
+    <div class="logo">
+        <img src="{% static 'logo_sin_fondo.png' %}" alt="Logo de la Empresa">
+    </div>
+    <div class="description">
+        <h1>Bienvenido a RentMaster</h1>
+        <p>
+            RentMaster es la solución definitiva para la gestión profesional y moderna de propiedades alquiladas. 
+            Nuestra plataforma está diseñada para ayudarte a gestionar ingresos, gastos y datos de inquilinos de 
+            pisos y habitaciones alquiladas de manera eficiente y efectiva. Con una interfaz intuitiva y herramientas 
+            avanzadas, RentMaster es la elección perfecta para inversores que buscan maximizar sus retornos y mantener 
+            todo bajo control.
+        </p>
+    </div>
+</body>
+</html>

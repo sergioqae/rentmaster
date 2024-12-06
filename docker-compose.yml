@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    command: gunicorn -b 0.0.0.0:8025 rentmaster.wsgi:application
+    volumes:
+      - .:/app
+    ports:
+      - "8025:8025"
+    env_file:
+      - .env
+    depends_on:
+      - db
+volumes:
+  postgres_data:

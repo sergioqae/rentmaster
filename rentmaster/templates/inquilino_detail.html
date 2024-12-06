@@ -1,0 +1,19 @@
+<!-- inquilino_detail.html -->
+{% extends 'base_user.html' %}
+{% block title %}Editar Inquilino{% endblock %}
+{% block content %}
+    <div class="container mt-5">
+        <h1>Editar Inquilino</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            {% if inquilino.habitacion %}
+                <a href="{% url 'piso_detail' inquilino.habitacion.piso.id %}" class="btn btn-secondary">Cancelar</a>
+            {% else %}
+                <a href="{% url 'piso_detail' inquilino.piso.id %}" class="btn btn-secondary">Cancelar</a>
+            {% endif %}
+            <a href="{% url 'inquilino_delete' inquilino.id %}" class="btn btn-danger">Eliminar</a>
+        </form>
+    </div>
+{% endblock %}

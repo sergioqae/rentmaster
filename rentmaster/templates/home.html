@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <title>Rent Master</title>
+    </head>
+<body>
+    <div class="d-flex flex-column justify-content-center align-items-center mt-3 text-center">
+        <div class="img">
+            <img src="{% static 'logo_sin_fondo.png' %}" alt="RentMaster" class="img-fluid w-50">
+        </div>
+        <div class="description">
+            <h1>Bienvenido a RentMaster</h1>
+            <br>
+            <a href="{% url 'login' %}" class="btn btn-primary align-items-center">Entrar</a>
+            <br>
+            <br>
+            <p>
+                RentMaster es la solución definitiva para la gestión profesional y moderna de propiedades alquiladas. 
+                Nuestra plataforma está diseñada para ayudarte a gestionar ingresos, gastos y datos de inquilinos de 
+                pisos y habitaciones alquiladas de manera eficiente y efectiva. Con una interfaz intuitiva y herramientas 
+                avanzadas, RentMaster es la elección perfecta para inversores que buscan maximizar sus retornos y mantener 
+                todo bajo control.
+            </p>
+        </div>
+    </div>
+        <!-- Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

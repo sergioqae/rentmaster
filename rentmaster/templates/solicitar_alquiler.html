@@ -1,0 +1,46 @@
+<!-- solicitar_alquiler.html -->
+{% extends 'base_user.html' %}
+{% block title %}Solicitar Alquiler{% endblock %}
+{% block content %}
+    <div class="container mt-5">
+        <h1>Solicitar alquiler para el piso {{ piso.nombre }}</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            {% if habitaciones %}
+                <h2>Habitaciones</h2>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Habitación</th>
+                            <th>Pagador</th>
+                            <th>Importe</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for habitacion in habitaciones %}
+                            <tr>
+                                <td>{{ habitacion.letra }}</td>
+                                <td>
+                                    {% for inquilino in habitacion.inquilino_set.all %}
+                                        {% if inquilino.pagador %}
+                                            {{ inquilino.nombre }}
+                                        {% endif %}
+                                    {% endfor %}
+                                </td>
+                                <td>
+                                    <input type="number" name="importe_{{ habitacion.letra }}" value="{{ habitacion.precio_alquiler }}" class="form-control">
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% endif %}
+            <button type="submit" class="btn btn-primary">Solicitar</button>
+            <a href="{% url 'piso_detail' piso.id %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+        {% if error_message %}
+            <div class="alert alert-danger mt-3">{{ error_message }}</div>
+        {% endif %}
+    </div>
+{% endblock %}

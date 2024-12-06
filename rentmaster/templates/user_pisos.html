@@ -1,0 +1,16 @@
+{% extends 'base_user.html' %}
+
+{% block title %}Mis Pisos{% endblock %}
+
+{% block content %}
+    {% load static %}
+    <div class="d-flex flex-column justify-content-center align-items-center mt-3 text-center">
+        <div class="logo">
+            <img src="{% static 'logo_sin_fondo.png' %}" alt="RentMaster" class="img-fluid w-50">
+        </div>
+        <div>
+            <h1>Seleccione uno de sus pisos</h1>
+        </div>
+    </div>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base_user.html' %}
+
+{% block title %}Amortización{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'piso_detail' piso.id %}">DETALLE</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link active" href="{% url 'piso_amortizacion' piso.id %}">AMORTIZACIÓN</a>
+        </li>
+    </ul>
+    <div class="card mt-3">
+        <div class="card-body text-center">
+            <h1>Amortización</h1>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Año</th>
+                        <th>Ingresos</th>
+                        <th>Gastos</th>
+                        <th>Balance Anual</th>
+                        <th>T.A.E.</th>
+                        <th>Amortización</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for data in amortizacion_data %}
+                        <tr>
+                            <td>{{ data.anio }}</td>
+                            <td>{{ data.ingresos_totales|floatformat:2 }} €</td>
+                            <td>{{ data.gastos_totales|floatformat:2 }} €</td>
+                            <td>{{ data.balance_anual|floatformat:2 }} €</td>
+                            <td>{{ data.rentabilidad_tae|floatformat:2 }} %</td>
+                            <td>{{ data.total_acumulado|floatformat:2 }} €</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

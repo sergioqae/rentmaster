@@ -1,0 +1,200 @@
+{% extends 'base_user.html' %}
+
+{% block title %}{{ piso.nombre }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link active" href="{% url 'piso_detail' piso.id %}">DETALLE</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'piso_amortizacion' piso.id %}">AMORTIZACIÓN</a>
+            </li>
+        </ul>
+
+        <div class="card-body text-center"> <!-- Añadido text-center para centrar el contenido -->
+            <p class="card-text">{{ piso.direccion }} - {{ piso.piso }} - {{ piso.codigo_postal }} - {{ piso.poblacion }} ({{ piso.ciudad }}) ({{ piso.metros }} m<sup>2</sup>)</p>
+            <p class="card-text">Evolución del precio: {{ piso.valor_compra }} € -> {{ piso.valor_actual }} € ({{ incremento_porcentual }} %)</p>
+            <p class="card-text">
+                Precio total del alquiler: {{ piso.precio_alquiler }} € ({{ beneficio_anual }} % T.A.E.)
+                {% if not habitaciones.exists %}
+                    <a href="{% url 'editar_piso' piso.id %}" class="btn btn-primary btn-sm ml-2">
+                        <i class="fas fa-pencil-alt"></i>
+                    </a>
+                {% endif %}
+            </p>
+            {% if habitaciones %}
+                <!-- Modificación del listado de habitaciones -->
+                <h2>Habitaciones</h2>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Habitación</th>
+                            <th>Precio</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for habitacion in habitaciones %}
+                            <tr>
+                                <td>Hab.{{ habitacion.letra }} ({{ habitacion.metros }} m<sup>2</sup>)</td>
+                                <td>{{ habitacion.precio_alquiler }} €</td>
+                                <td>
+                                    <a href="{% url 'habitacion_edit' habitacion.piso.id habitacion.letra %}" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-pencil-alt"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+        </div>
+
+        <div class="card-body text-center"> <!-- Añadido text-center para centrar el contenido -->
+            <h2>Inquilinos</h2>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        {% if habitaciones %}
+                        <th>Habitación</th>
+                        {% endif %}
+                        <th>Nombre</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for inquilino in inquilinos %}
+                        <tr>
+                            {% if habitaciones %}
+                            <td>{{ inquilino.habitacion.letra }}</td>
+                            {% endif %}
+                            <td>{{ inquilino.nombre }}
+                                {% if inquilino.pagador %}
+                                <i class="fas fa-euro-sign"></i> 
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{% url 'inquilino_detail' inquilino.id %}" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-pencil-alt"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card-body text-center"> <!-- Añadido text-center para centrar el contenido -->
+            <h2>Ingresos</h2>
+            {% if habitaciones %}
+            <a href="{% url 'solicitar_alquiler_habitaciones' piso.id %}" class="btn btn-primary">
+                <i class="fas fa-plus"> Alquiler</i>
+            </a>
+            <!-- <a href="{% url 'seleccion_mes_consumos' piso.id %}" class="btn btn-primary">
+                <i class="fas fa-plus"> Consumos</i>
+            </a> -->
+            {% else %}
+            <a href="{% url 'solicitar_alquiler_piso' piso.id %}" class="btn btn-primary">
+                <i class="fas fa-plus"> Alquiler</i>
+            </a>
+            {% endif %}
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Solicitud</th>
+                        {% if habitaciones %}
+                        <th>Hab.</th>
+                        {% endif %}
+                        <th>Concepto</th>
+                        <th>Pagado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ingreso in ingresos %}
+                        <tr>
+                            <td>{{ ingreso.fecha_solicitud|date:"d-m-Y" }}</td>
+                            {% if habitaciones %}
+                            <td>{{ ingreso.inquilino.habitacion.letra }}</td>
+                            {% endif %}
+                            <td>
+                                {% if ingreso.tipo == "alquiler" %}
+                                    <i class="fas fa-home"></i>
+                                {% elif ingreso.tipo == "consumo" %}
+                                    <i class="fas fa-bolt"></i>
+                                {% else %}
+                                    {{ ingreso.tipo }}                             
+                                {% endif %}
+                                {{ ingreso.importe|floatformat:1 }} €
+                            </td>
+                            {% if ingreso.pagado %}
+                                <td>
+                                    {% if ingreso.modo_pago.nombre == "efectivo" %}
+                                        <i class="fas fa-money-bill"></i>
+                                    {% elif ingreso.modo_pago.nombre == "bizum" %}
+                                        <i class="fas fa-mobile-alt"></i>
+                                    {% elif ingreso.modo_pago.nombre == "transferencia" %}
+                                        <i class="fas fa-university"></i>
+                                    {% endif %}
+                                    {{ ingreso.fecha_pagado|date:"d-m-Y" }} €                                    
+                                </td>
+                                {% else %}
+                                <td>
+                                    <a href="{% url 'confirmar_pago' ingreso.id %}" class="btn btn-success">Pagado</a>
+                                </td>
+                            {% endif %}
+                            <td>
+                                <a href="{% url 'ingreso_delete' ingreso.id %}" class="btn btn-danger btn-sm">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </td>                        
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="card-body text-center"> <!-- Añadido text-center para centrar el contenido -->
+            <h2>Gastos
+                <a href="{% url 'gasto_add' piso.id %}" class="btn btn-primary btn-sm">
+                    <i class="fas fa-plus"></i>
+                </a>
+            </h2>   
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Tipo</th>
+                        <th>Importe</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for gasto in gastos %}
+                        <tr>
+                            <td>{{ gasto.fecha|date:"d-m-Y" }}</td>
+                            {% if gasto.descripcion %}
+                                <td>{{ gasto.descripcion }}</td>
+                            {% else %}
+                                <td>{{ gasto.tipo }}</td>
+                            {% endif %}
+                            <td>{{ gasto.importe }}</td>
+                            <td>
+                                <a href="{% url 'gasto_delete' gasto.id %}" class="btn btn-danger btn-sm">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>       
+        </div>
+
+    </div>
+    
+</div>
+{% endblock %}

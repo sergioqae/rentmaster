@@ -1,0 +1,14 @@
+{% extends 'base_user.html' %}
+{% block title %}Confirmar Pago{% endblock %}
+{% block content %}
+    <div class="container mt-5">
+        <h1>Confirmar Pago</h1>
+        <p>Vas a proceder a confirmar el pago de {{ ingreso.importe }} € por parte de {{ ingreso.inquilino }} en la siguiente forma de pago:</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Confirmar</button>
+            <a href="{% url 'piso_detail' ingreso.inquilino.piso.id %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+{% endblock %}

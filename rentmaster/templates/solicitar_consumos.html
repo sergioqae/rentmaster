@@ -1,0 +1,71 @@
+{% extends 'base_user.html' %}
+{% block title %}Consumos del Mes{% endblock %}
+{% block content %}
+    <div class="container mt-5">
+        <h1>Consumos de {{ mes_nombre }} de {{ anio }}</h1>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Descripción</th>
+                    <th>Importe</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for gasto in gastos %}
+                    <tr>
+                        <td>{{ gasto.tipo }}</td>
+                        <td>{{ gasto.importe }} €</td>
+                    </tr>
+                {% endfor %}
+                    <tr>
+                        <td>Total</td>
+                        <td>{{ total_importe }} €</td>
+                    </tr>
+            </tbody>
+        </table>
+
+        <h2>Consumo por cada inquilino del piso</h2>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Hab.</th>
+                    <th>Nombre</th>
+                    <th>Días</th>
+                    <th>Precio</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for inquilino in inquilinos_data %}
+                    <tr>
+                        <td>{{ inquilino.habitacion }}</td>
+                        <td>{{ inquilino.nombre }}</td>
+                        <td>{{ inquilino.dias_ocupacion }}</td>
+                        <td>{{ inquilino.precio|floatformat:2 }} €</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2>Consumo por habitación</h2>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Letra</th>
+                    <th>Precio</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for letra, precio in consumos_por_habitacion.items %}
+                    <tr>
+                        <td>{{ letra }}</td>
+                        <td>{{ precio|floatformat:2 }} €</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-center">
+            <a href="{% url 'piso_detail' piso.id %}" class="btn btn-secondary">Volver</a>
+        </div>
+    </div>
+{% endblock %}

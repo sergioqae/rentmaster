@@ -1,0 +1,14 @@
+<!-- habitacion_edit.html -->
+{% extends 'base_user.html' %}
+{% block title %}Editar alquiler{% endblock %}
+{% block content %}
+    <div class="container mt-5">
+        <h1>Editar alquiler de la habitación {{ habitacion.letra }} del piso {{ habitacion.piso.nombre }}</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{% url 'piso_detail' habitacion.piso.id %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+{% endblock %}
