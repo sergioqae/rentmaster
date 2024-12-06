@@ -5,7 +5,8 @@ FROM python:3.11-slim
 RUN apt-get update && apt-get install -y locales && rm -rf /var/lib/apt/lists/*
 
 # Generar la configuración regional es_ES.UTF-8
-RUN locale-gen es_ES.UTF-8
+RUN echo "es_ES.UTF-8 UTF-8" > /etc/locale.gen && locale-gen
+
 ENV LANG es_ES.UTF-8
 ENV LANGUAGE es_ES:es
 ENV LC_ALL es_ES.UTF-8
