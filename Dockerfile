@@ -1,6 +1,15 @@
 # Usar una imagen base oficial de Python
 FROM python:3.11-slim
 
+# Instalar locales y otras dependencias necesarias
+RUN apt-get update && apt-get install -y locales && rm -rf /var/lib/apt/lists/*
+
+# Generar la configuración regional es_ES.UTF-8
+RUN locale-gen es_ES.UTF-8
+ENV LANG es_ES.UTF-8
+ENV LANGUAGE es_ES:es
+ENV LC_ALL es_ES.UTF-8
+
 # Establecer el directorio de trabajo en el contenedor
 WORKDIR /app
 
