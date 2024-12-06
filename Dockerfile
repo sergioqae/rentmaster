@@ -24,7 +24,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . /app/
 
 # Exponer el puerto en el que la aplicación correrá
-EXPOSE 8017
+EXPOSE 8025
 
 # Comando para correr la aplicación usando gunicorn
-CMD ["gunicorn", "-b", "0.0.0.0:8017", "rentmaster.wsgi:application"]
+CMD ["gunicorn", "-b", "0.0.0.0:8025", "rentmaster.wsgi:application"]
