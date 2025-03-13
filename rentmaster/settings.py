@@ -18,6 +18,7 @@ ENVIRONMENT = config('ENVIRONMENT', default='DEV')
 DEBUG = config('DEBUG', default=False, cast=bool)
 SECRET_KEY = config('SECRET_KEY')
 ALLOWED_HOSTS = config('DJANGO_ALLOWED_HOSTS').split(' ')
+CSRF_TRUSTED_ORIGINS = config('DJANGO_ALLOWED_HOSTS').split(' ')
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
